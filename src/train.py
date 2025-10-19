@@ -1,0 +1,28 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+import joblib
+import os
+
+def train_and_save():
+    # Load dataset
+    url = "https://raw.githubusercontent.com/IITMBSMLOps/ga_resources/week_1/data/v1/data.csv"
+    df = pd.read_csv(url)
+
+    X = df.drop("target", axis=1)
+    y = df["target"]
+
+    # Train/test split
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+    # Train model
+    model = LogisticRegression(max_iter=200)
+    model.fit(X_train, y_train)
+
+    # Save model
+    os.makedirs("models", exist_ok=True)
+    joblib.dump(model, "models/iris_model.pkl")
+    print("✅ Model trained and saved at models/iris_model.pkl")
+
+if __name__ == "__main__":
+    train_and_save()
